@@ -1,0 +1,56 @@
+{
+  "name": "Regu Rajawali 1 — Satu Regu, Satu Hati, Satu Tujuan",
+  "short_name": "Rajawali 1",
+  "description": "Website resmi Regu Rajawali 1 — Kelas VIII 2026/2027. Jadwal pelajaran, anggota, galeri, dan asisten AI offline.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04050a",
+  "theme_color": "#04050a",
+  "lang": "id",
+  "categories": ["education", "lifestyle", "social"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jadwal Pelajaran",
+      "short_name": "Jadwal",
+      "description": "Lihat jadwal pelajaran lengkap",
+      "url": "/#jadwal",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Bisma AI",
+      "short_name": "AI Bisma",
+      "description": "Tanya jadwal ke asisten offline",
+      "url": "/#bisma",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
