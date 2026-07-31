@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   REGU RAJAWALI 1 — Design Tokens & Global Styles
+   ============================================================ */
+
+:root {
+  --bg: #04050a;
+  --neon-blue: #00c8ff;
+  --neon-indigo: #5b6cff;
+  --gold: #f5c542;
+  --angle: 0deg;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
+
+body {
+  background-color: var(--bg);
+  color: #e8ecf6;
+  overflow-x: clip;
+  font-feature-settings: "ss01" on, "cv01" on;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(0, 200, 255, 0.35);
+  color: #ffffff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #070a12;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1a2333, #24314d);
+  border-radius: 8px;
+  border: 2px solid #070a12;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00c8ff, #5b6cff);
+}
+
+/* Focus ring aksesibel */
+:focus-visible {
+  outline: 2px solid #00c8ff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   Utilities Kustom
+   ============================================================ */
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), system-ui, sans-serif;
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #00c8ff 0%, #5b6cff 40%, #8b5cf6 70%, #00c8ff 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-x 6s ease infinite;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(100deg, #ffe9a8 0%, #f5c542 50%, #d9a520 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(245, 197, 66, 0.55);
+  }
+
+  .glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-strong {
+    background: linear-gradient(135deg, rgba(13, 18, 34, 0.82), rgba(7, 10, 18, 0.86));
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .glow-blue {
+    box-shadow:
+      0 0 24px -4px rgba(0, 200, 255, 0.45),
+      0 0 60px -12px rgba(91, 108, 255, 0.35);
+  }
+
+  .glow-gold {
+    box-shadow:
+      0 0 24px -4px rgba(245, 197, 66, 0.4),
+      0 0 60px -12px rgba(245, 197, 66, 0.25);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, black 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, black 30%, transparent 78%);
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Border gradient animasi (conic spin) */
+  .gradient-border {
+    position: relative;
+    border-radius: inherit;
+    background:
+      linear-gradient(var(--bg), var(--bg)) padding-box,
+      conic-gradient(
+          from var(--angle),
+          rgba(0, 200, 255, 0.05),
+          #00c8ff,
+          #5b6cff,
+          #8b5cf6,
+          #f5c542,
+          rgba(245, 197, 66, 0.05),
+          #00c8ff
+        )
+        border-box;
+    border: 1px solid transparent;
+    animation: border-spin 6s linear infinite;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      110deg,
+      #6b7280 20%,
+      #ffffff 40%,
+      #00c8ff 50%,
+      #ffffff 60%,
+      #6b7280 80%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 3.5s linear infinite;
+  }
+
+  .mask-fade-y {
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Tombol magnetic — fallback transform diatur JS */
+  .will-transform {
+    will-change: transform;
+  }
+}
+
+/* ============================================================
+   Komponen Kecil
+   ============================================================ */
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section-pad {
+    @apply relative py-24 md:py-32;
+  }
+
+  .btn-base {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-blue;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-mist;
+  }
+}
+
+/* ============================================================
+   Reduced Motion — hormati preferensi pengguna
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: tampilkan konten bersih */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Ripple klik pada kartu */
+@keyframes ripple-rr1 {
+  from {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(34);
+    opacity: 0;
+  }
+}
+
+.ripple-rr1 {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  animation: ripple-rr1 0.7s ease-out forwards;
+}
