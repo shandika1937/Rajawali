@@ -1,26 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 /**
- * Kursor interaktif (desktop saja): titik + cincin yang mengikuti
- * pointer dengan pegas, membesar di atas elemen interaktif.
- * Kursor asli disembunyikan lewat kelas `custom-cursor-active`.
+ * Kursor interaktif desktop: titik + cincin spring physics
+ * yang membesar halus di atas elemen interaktif.
  */
 export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [viewing, setViewing] = useState(false);
   const [pressed, setPressed] = useState(false);
+  const reduce = useReducedMotion();
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const ringX = useSpring(x, { stiffness: 350, damping: 28, mass: 0.5 });
-  const ringY = useSpring(y, { stiffness: 350, damping: 28, mass: 0.5 });
+  const ringX = useSpring(x, { stiffness: 420, damping: 32, mass: 0.4 });
+  const ringY = useSpring(y, { stiffness: 420, damping: 32, mass: 0.4 });
 
   useEffect(() => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
     setEnabled(true);
     document.documentElement.classList.add("custom-cursor-active");
 
@@ -45,34 +45,34 @@ export function CustomCursor() {
       window.removeEventListener("pointerup", up);
       document.documentElement.classList.remove("custom-cursor-active");
     };
-  }, [x, y]);
+  }, [x, y, reduce]);
 
-  if (!enabled) return null;
+  if (!enabled || reduce) return null;
 
   return (
     <>
-      {/* Titik */}
+      {/* Titik kursor utama */}
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[400] h-2 w-2 rounded-full bg-neon-blue shadow-[0_0_12px_3px_rgba(0,200,255,0.65)]"
+        className="pointer-events-none fixed left-0 top-0 z-[400] h-2 w-2 rounded-full bg-neon-blue shadow-[0_0_12px_2px_rgba(0,200,255,0.7)]"
         style={{ x, y, translateX: "-50%", translateY: "-50%" }}
       />
-      {/* Cincin */}
+      {/* Cincin kursor elastis */}
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[399] flex items-center justify-center rounded-full border border-neon-blue/60"
+        className="pointer-events-none fixed left-0 top-0 z-[399] flex items-center justify-center rounded-full border border-neon-blue/55 backdrop-blur-[1px]"
         style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
         animate={{
-          width: viewing ? 72 : hovering ? 52 : 34,
-          height: viewing ? 72 : hovering ? 52 : 34,
-          opacity: pressed ? 0.6 : 1,
-          backgroundColor: hovering ? "rgba(0,200,255,0.08)" : "rgba(0,200,255,0)",
+          width: viewing ? 68 : hovering ? 48 : 32,
+          height: viewing ? 68 : hovering ? 48 : 32,
+          opacity: pressed ? 0.5 : 1,
+          backgroundColor: hovering ? "rgba(0,200,255,0.07)" : "rgba(0,200,255,0)",
         }}
-        transition={{ type: "spring", stiffness: 300, damping: 22 }}
+        transition={{ type: "spring", stiffness: 350, damping: 25 }}
       >
         {viewing && (
           <motion.span
-            initial={{ opacity: 0, scale: 0.6 }}
+            initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             className="font-mono text-[9px] font-bold uppercase tracking-widest text-white"
           >

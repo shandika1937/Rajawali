@@ -18,7 +18,7 @@ export default function GlobalError({
         Badai menerpa sayap kita
       </h1>
       <p className="mt-3 max-w-md text-mist">
-        Terjadi kendala tak terduga. Tenang — Rajawali selalu bisa terbang kembali.
+        Terjadi kendala tak terduga. Tenang, Rajawali selalu bisa terbang kembali.
       </p>
       <button
         onClick={reset}
