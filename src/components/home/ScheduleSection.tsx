@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, LayoutGrid, Table2, Timer, PenLine } from "lucide-react";
 import { DAYS, TTD, TOTAL_LESSONS } from "@/data/schedule";
 import { Section, SectionTitle } from "@/components/ui/Section";
@@ -29,10 +29,10 @@ export function ScheduleSection() {
   return (
     <Section id="jadwal">
       <SectionTitle
-        eyebrow="02 — Jadwal"
+        eyebrow="Jadwal Mingguan"
         title={
           <>
-            Jadwal Pelajaran <span className="text-gradient-gold">VIII</span> — {`2026/2027`}
+            Jadwal Pelajaran <span className="text-gradient-gold">VIII</span> • 2026/2027
           </>
         }
         description={
@@ -40,14 +40,13 @@ export function ScheduleSection() {
             <span className="rounded-full border border-neon-blue/30 bg-neon-blue/10 px-3 py-1 font-mono text-xs uppercase tracking-[0.18em] text-neon-blue">
               Hari ini: {todayLabel}
             </span>{" "}
-            — {TOTAL_LESSONS} jam pelajaran setiap minggu. Pilih tampilan favoritmu:
-            tabel, timeline, kartu, atau kalender.
+            • {TOTAL_LESSONS} jam pelajaran setiap minggu. Pilih tampilan yang kamu sukai.
           </>
         }
       />
 
-      {/* Tab switcher */}
-      <div className="mb-8 inline-flex flex-wrap gap-1 rounded-2xl border border-white/8 bg-white/[0.03] p-1.5">
+      {/* View Switcher with Spring Layout Pill */}
+      <div className="mb-8 inline-flex flex-wrap gap-1 rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md">
         {VIEWS.map((v) => {
           const Icon = v.icon;
           const active = view === v.key;
@@ -57,15 +56,15 @@ export function ScheduleSection() {
               onClick={() => setView(v.key)}
               aria-pressed={active}
               className={cn(
-                "relative flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors duration-300",
-                active ? "text-ink-950" : "text-mist hover:text-white"
+                "relative flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.18em] transition-colors duration-200",
+                active ? "text-ink-950 font-bold" : "text-mist hover:text-white"
               )}
             >
               {active && (
                 <motion.span
-                  layoutId="view-pill"
-                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-neon-blue to-neon-indigo shadow-glow"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  layoutId="schedule-view-pill"
+                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-neon-blue via-neon-indigo to-neon-blue shadow-glow"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
                 />
               )}
               <Icon size={14} className="relative z-10" />
@@ -75,29 +74,33 @@ export function ScheduleSection() {
         })}
       </div>
 
-      {/* View */}
-      <motion.div
-        key={view}
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="glass-strong rounded-3xl p-4 shadow-card sm:p-6"
-      >
-        {view === "table" && <ScheduleTable todayIndex={todayIndex} />}
-        {view === "timeline" && <ScheduleTimeline todayIndex={todayIndex} />}
-        {view === "card" && <ScheduleCards todayIndex={todayIndex} />}
-        {view === "calendar" && <ScheduleCalendar todayIndex={todayIndex} />}
-      </motion.div>
+      {/* Animated View Container */}
+      <div className="glass-strong rounded-3xl p-4 shadow-card sm:p-6">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={view}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {view === "table" && <ScheduleTable todayIndex={todayIndex} />}
+            {view === "timeline" && <ScheduleTimeline todayIndex={todayIndex} />}
+            {view === "card" && <ScheduleCards todayIndex={todayIndex} />}
+            {view === "calendar" && <ScheduleCalendar todayIndex={todayIndex} />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
-      {/* TTD */}
-      <div className="mt-8 flex flex-col items-center gap-1 text-center sm:flex-row sm:justify-between sm:text-left">
-        <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-mist/70">
-          Mengetahui / Penanggung Jawab
+      {/* Signoff block */}
+      <div className="mt-8 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">
+        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-mist/70">
+          Penanggung Jawab Regu
         </p>
-        <div className="flex items-center gap-3 rounded-2xl border border-white/8 bg-white/[0.03] px-6 py-3">
+        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-2.5 backdrop-blur-md">
           <PenLine size={15} className="text-gold" />
           <div>
-            <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-white">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
               {TTD.label}
             </p>
             <p className="font-mono text-[11px] text-gold">{TTD.name}</p>

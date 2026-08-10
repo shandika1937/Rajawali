@@ -5,7 +5,7 @@ export const SITE = {
   tahun: "2026/2027",
   motto: "Satu Regu, Satu Hati, Satu Tujuan",
   description:
-    "Website resmi Regu Rajawali 1 — regu terbaik kelas VIII tahun ajaran 2026/2027. Kompak, disiplin, berani, dan tangguh seperti Rajawali.",
+    "Website resmi Regu Rajawali 1 - regu terbaik kelas VIII tahun ajaran 2026/2027. Kompak, disiplin, berani, dan tangguh seperti Rajawali.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://regu-rajawali-1.vercel.app",
 };
 
@@ -30,7 +30,7 @@ export const TYPING_PHRASES = [
   "Satu Regu, Satu Hati, Satu Tujuan.",
   "Kuat Bersama, Terbang Tinggi Seperti Rajawali.",
   "Kompak. Disiplin. Berani. Tangguh.",
-  "Regu Terbaik Kelas VIII — 2026/2027.",
+  "Regu Terbaik Kelas VIII • 2026/2027.",
   "Kebersamaan adalah Kekuatan Kami.",
 ];
 

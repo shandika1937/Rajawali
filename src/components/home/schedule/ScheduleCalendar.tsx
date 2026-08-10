@@ -165,7 +165,7 @@ export function ScheduleCalendar({ todayIndex }: ScheduleCalendarProps) {
 
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[9px] uppercase tracking-[0.18em] text-mist">
         <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-neon-blue" /> Hari ini</span>
-        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-gold" /> Minggu — libur</span>
+        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-gold" /> Minggu (libur)</span>
       </div>
     </div>
   );

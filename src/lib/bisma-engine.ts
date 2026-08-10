@@ -200,14 +200,14 @@ function intro(): string {
   const today = WEEKDAY_INDONESIAN[now.getDay()];
   return (
     `${greetingFor(now)}! 🦅 Aku **Bisma AI**, asisten virtual Regu Rajawali 1. ` +
-    `Aku bisa kasih tahu jadwal pelajaran — hari ini (${today}), besok, lusa, atau hari lain. ` +
+    `Aku bisa kasih tahu jadwal pelajaran: hari ini (${today}), besok, lusa, atau hari lain. ` +
     `Coba tanya: *"Besok jadwal apa?"* atau *"Hari Kamis ada IPA?"*`
   );
 }
 
 function helpText(): string {
   return [
-    "🦅 **Aku Bisma AI** — asisten Regu Rajawali 1.",
+    "🦅 **Aku Bisma AI**, asisten Regu Rajawali 1.",
     "",
     "Contoh pertanyaan yang bisa ditanyakan:",
     "• \"Besok jadwal apa?\"",
@@ -278,7 +278,7 @@ export function getAIResponse(rawInput: string): AIResponse {
   // --- Siapa kamu ---
   if (containsAny(text, ["kamu siapa", "siapa kamu", "namamu", "nama kamu", "apa itu bisma", "kamu bisma"])) {
     return {
-      text: `Aku **Bisma AI** 🦅 — asisten virtual ${SITE.name} yang bekerja **100% offline** di perangkatmu. Aku hafal seluruh jadwal pelajaran kelas ${SITE.kelas} ${SITE.tahun} dan bisa menjawab pertanyaan seputar jadwal serta anggota regu.`,
+      text: `Aku **Bisma AI** 🦅, asisten virtual ${SITE.name} yang bekerja **100% offline** di perangkatmu. Aku hafal seluruh jadwal pelajaran kelas ${SITE.kelas} ${SITE.tahun} dan bisa menjawab pertanyaan seputar jadwal serta anggota regu.`,
       intent: "whoami",
     };
   }
@@ -349,7 +349,7 @@ export function getAIResponse(rawInput: string): AIResponse {
     const lines = breaks.map((b) => {
       const after = SCHEDULE[day].findIndex((p) => p === b);
       const beforeNo = SCHEDULE[day].slice(0, Math.max(after, 0)).filter((p) => p.type !== "break").length;
-      return `• ${emojiFor(b.label)} ${b.label} — setelah jam ke-${beforeNo}`;
+      return `• ${emojiFor(b.label)} ${b.label} (setelah jam ke-${beforeNo})`;
     });
     return {
       text: `Istirahat hari **${DAY_LABELS[day]}**:\n${lines.join("\n")}`,
@@ -417,7 +417,7 @@ export function getAIResponse(rawInput: string): AIResponse {
   if (containsAny(text, ["jadwal", "pelajaran", "belajar", "mapel", "mata pelajaran", "kelas"])) {
     if (isWeekend(now)) {
       return {
-        text: "Hari ini Minggu — libur! 😄\nBesok jadwalnya:\n\n" + formatDaySchedule("senin"),
+        text: "Hari ini Minggu (libur)! 😄\nBesok jadwalnya:\n\n" + formatDaySchedule("senin"),
         intent: "schedule-day",
       };
     }

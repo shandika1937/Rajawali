@@ -2,7 +2,7 @@
 // FILE INI DIGENERATE OTOMATIS oleh scripts/generate-media-manifest.mjs
 // JANGAN edit manual — perubahan akan tertimpa saat predev/prebuild/postinstall.
 //
-// Dipindai pada: 2026-07-31T10:42:35.628Z
+// Dipindai pada: 2026-08-10T08:01:10.989Z
 // ============================================================================
 
 export const PHOTOS: string[] = [];

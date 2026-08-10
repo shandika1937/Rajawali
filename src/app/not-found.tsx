@@ -12,7 +12,7 @@ export default function NotFound() {
         <span className="text-gradient-gold">4</span>
       </h1>
       <p className="mt-4 max-w-md text-lg text-mist">
-        Sepertinya Rajawali kehilangan arah — halaman yang kamu cari tidak ditemukan.
+        Sepertinya Rajawali kehilangan arah, halaman yang kamu cari tidak ditemukan.
       </p>
       <Link
         href="/"

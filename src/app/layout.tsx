@@ -20,7 +20,7 @@ const siteUrl = SITE.url;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${SITE.name} — Satu Regu, Satu Hati, Satu Tujuan`,
+    default: `${SITE.name} - Satu Regu, Satu Hati, Satu Tujuan`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: siteUrl,
     siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.motto}`,
+    title: `${SITE.name} - ${SITE.motto}`,
     description: SITE.description,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.motto}`,
+    title: `${SITE.name} - ${SITE.motto}`,
     description: SITE.description,
     images: ["/og.png"],
   },

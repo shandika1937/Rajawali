@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Flame, MountainSnow, ShieldCheck, Users, Quote } from "lucide-react";
 import { SITE } from "@/data/site";
 import { VALUE_CARDS } from "@/data/members";
@@ -15,10 +15,12 @@ const ICONS = {
 } as const;
 
 export function AboutSection() {
+  const reduce = useReducedMotion();
+
   return (
     <Section id="tentang">
       <SectionTitle
-        eyebrow="05 — Tentang"
+        eyebrow="Filosofi Regu"
         title={
           <>
             Tentang <span className="text-gradient">Regu Rajawali 1</span>
@@ -27,99 +29,87 @@ export function AboutSection() {
         description="Regu yang terlahir dari kebersamaan, tumbuh dari disiplin, dan terbang tinggi karena keberanian."
       />
 
-      <div className="grid gap-10 lg:grid-cols-2">
-        {/* Cerita */}
+      <div className="grid gap-8 lg:grid-cols-2">
+        {/* Story Card */}
         <div className="relative">
           <div className="pointer-events-none absolute -left-8 -top-8 h-40 w-40 rounded-full bg-neon-blue/10 blur-[80px]" />
 
-          <div className="glass-strong relative overflow-hidden rounded-3xl p-7 sm:p-9">
+          <div className="glass-strong relative overflow-hidden rounded-3xl p-6 sm:p-8">
             <div className="flex items-center gap-4">
-              <EagleMark size={56} className="drop-shadow-[0_0_18px_rgba(0,200,255,0.55)]" />
+              <EagleMark size={52} className="drop-shadow-[0_0_18px_rgba(0,200,255,0.55)]" />
               <div>
                 <h3 className="font-display text-xl font-bold text-white">{SITE.name}</h3>
-                <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-gold">
+                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold">
                   Kelas {SITE.kelas} • {SITE.tahun}
                 </p>
               </div>
             </div>
 
-            <div className="mt-7 space-y-4 text-[15px] leading-relaxed text-mist">
+            <div className="mt-6 space-y-3.5 text-[14.5px] leading-relaxed text-mist">
               <p>
-                <span className="text-white">Regu Rajawali 1</span> adalah regu yang
-                terbentuk dari <span className="text-white">{SITE.kelas === "VIII" ? "delapan" : ""}</span>{" "}
-                sosok hebat — {SITE.name === "Regu Rajawali 1" ? "delapan anggota" : ""} yang
-                masing-masing membawa kekuatan berbeda, tetapi terbang dalam satu formasi
-                yang sama: <em className="text-neon-blue">kompak, disiplin, berani, dan tangguh</em>.
+                <span className="text-white font-medium">Regu Rajawali 1</span> terbentuk dari delapan sosok
+                yang masing-masing membawa karakter unik, namun bergerak dalam satu formasi yang sama:{" "}
+                <strong className="text-neon-blue font-semibold">kompak, disiplin, dan tangguh</strong>.
               </p>
               <p>
-                Nama "Rajawali" kami pilih bukan tanpa alasan. Rajawali terbang paling
-                tinggi di antara burung lainnya, melihat jauh ke depan, dan tak pernah
-                menyerah pada badai. Itulah semangat yang kami jaga di setiap kegiatan —
-                dari pelajaran di kelas hingga momen kebersamaan di luar jam sekolah.
+                Rajawali terbang tinggi, melihat jauh ke depan, dan tak gentar menghadapi tantangan. Semangat ini kami jaga dalam setiap kegiatan pembelajaran dan kepramukaan.
               </p>
               <p>
-                Dengan jadwal padat Senin hingga Sabtu, kami percaya bahwa{" "}
-                <span className="text-gradient-gold">kerja sama tim</span> adalah kunci:
-                saling mengingatkan, saling membantu, dan saling menguatkan.
+                Dengan jadwal belajar Senin hingga Sabtu, kami percaya bahwa{" "}
+                <span className="text-gradient-gold font-semibold">kerja sama tim</span> adalah fondasi utama keberhasilan.
               </p>
             </div>
 
-            {/* kutipan */}
-            <blockquote className="relative mt-7 rounded-2xl border border-neon-blue/20 bg-neon-blue/[0.05] p-5">
-              <Quote size={18} className="text-neon-blue" />
-              <p className="mt-2 font-display text-lg font-semibold italic leading-snug text-white">
+            {/* Motto block */}
+            <blockquote className="relative mt-6 rounded-2xl border border-neon-blue/25 bg-neon-blue/[0.06] p-4.5">
+              <Quote size={16} className="text-neon-blue" />
+              <p className="mt-1.5 font-display text-base font-semibold italic leading-snug text-white">
                 "{SITE.motto}."
               </p>
-              <footer className="mt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-mist">
-                — Motto Regu Rajawali 1
+              <footer className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.2em] text-mist">
+                Motto Regu Rajawali 1
               </footer>
             </blockquote>
           </div>
         </div>
 
-        {/* Nilai-nilai */}
-        <div className="grid content-start gap-4 sm:grid-cols-2">
+        {/* Value Cards Grid */}
+        <div className="grid content-start gap-3.5 sm:grid-cols-2">
           {VALUE_CARDS.map((v, i) => {
             const Icon = ICONS[v.icon];
             return (
               <motion.div
                 key={v.title}
-                initial={{ opacity: 0, y: 26 }}
+                initial={reduce ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative overflow-hidden rounded-3xl border border-white/8 bg-white/[0.03] p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-neon-blue/40 hover:shadow-glow"
+                transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-neon-blue/40 hover:shadow-glow"
               >
-                <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-neon-indigo/15 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-neon-indigo/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
                 <div className="relative">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-neon-blue/25 bg-neon-blue/10 text-neon-blue transition-all duration-500 group-hover:rotate-6 group-hover:bg-neon-blue group-hover:text-ink-950 group-hover:shadow-glow">
-                    <Icon size={20} />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-neon-blue/25 bg-neon-blue/10 text-neon-blue transition-transform duration-300 group-hover:rotate-6 group-hover:bg-neon-blue group-hover:text-ink-950">
+                    <Icon size={19} />
                   </div>
-                  <h4 className="mt-4 font-display text-lg font-bold text-white">{v.title}</h4>
-                  <p className="mt-2 text-[13px] leading-relaxed text-mist">{v.text}</p>
+                  <h4 className="mt-3.5 font-display text-base font-bold text-white">{v.title}</h4>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-mist">{v.text}</p>
                 </div>
               </motion.div>
             );
           })}
 
-          {/* motto mini */}
-          <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.55, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="gradient-border flex items-center justify-center rounded-3xl p-[1px] sm:col-span-2"
-          >
-            <div className="flex w-full flex-col items-center justify-center gap-2 rounded-[calc(1.5rem-1px)] bg-ink-900/95 px-6 py-8 text-center">
-              <span className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          {/* Slogan banner */}
+          <div className="gradient-border flex items-center justify-center rounded-2xl p-[1px] sm:col-span-2">
+            <div className="flex w-full flex-col items-center justify-center gap-1.5 rounded-[calc(1rem-1px)] bg-ink-900/95 px-5 py-6 text-center">
+              <span className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 TERBANG <span className="text-gradient">TINGGI</span>{" "}
                 <span className="text-gradient-gold">BERSAMA</span>
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.4em] text-mist">
-                Rajawali tidak pernah berjalan — ia selalu terbang
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.3em] text-mist">
+                Satu Hati • Satu Formasi • Satu Tujuan
               </span>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </Section>
